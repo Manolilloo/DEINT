@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 import 'pantallas/inicio_sesion.dart';
 
 void main() {
-  runApp(const Main());
+  runApp(const Aplicacion());
 }
 
-class Main extends StatelessWidget {
-  const Main({super.key});
+class Aplicacion extends StatelessWidget {
+  const Aplicacion({super.key});
 
   @override
   Widget build(BuildContext context) {
