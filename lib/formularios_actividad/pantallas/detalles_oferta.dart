@@ -36,6 +36,9 @@ class DetallesOferta extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Sharing opportunities'),
+        backgroundColor: Colors.teal,
+        foregroundColor: Colors.white,
+        centerTitle: true,
         automaticallyImplyLeading: false,
       ),
       body: Center(
