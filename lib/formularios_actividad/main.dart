@@ -14,6 +14,7 @@ class Aplicacion extends StatelessWidget {
     return MaterialApp(
       title: 'Sharing opportunities',
       debugShowCheckedModeBanner: false,
+      theme: ThemeData(useMaterial3: false),
       home: const InicioSesion(),
     );
   }
