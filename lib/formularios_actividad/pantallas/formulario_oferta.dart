@@ -100,6 +100,7 @@ class _FormularioOfertaState extends State<FormularioOferta> {
                     const Text('Remote'),
                     Switch(
                       value: _esRemoto,
+                      activeColor: Colors.blue,
                       onChanged: (value) {
                         setState(() {
                           _esRemoto = value;
@@ -120,6 +121,7 @@ class _FormularioOfertaState extends State<FormularioOferta> {
                     const Text('Flutter'),
                     Checkbox(
                       value: _flutter,
+                      activeColor: Colors.blue,
                       onChanged: (value) {
                         setState(() {
                           _flutter = value ?? false;
@@ -134,6 +136,7 @@ class _FormularioOfertaState extends State<FormularioOferta> {
                     const Text('Android'),
                     Checkbox(
                       value: _android,
+                      activeColor: Colors.blue,
                       onChanged: (value) {
                         setState(() {
                           _android = value ?? false;
@@ -148,6 +151,7 @@ class _FormularioOfertaState extends State<FormularioOferta> {
                     const Text('iOS'),
                     Checkbox(
                       value: _ios,
+                      activeColor: Colors.blue,
                       onChanged: (value) {
                         setState(() {
                           _ios = value ?? false;
