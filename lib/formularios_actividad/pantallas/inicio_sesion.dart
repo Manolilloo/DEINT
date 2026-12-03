@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'formulario_oferta.dart';
+
 class InicioSesion extends StatefulWidget {
   const InicioSesion({super.key});
 
@@ -23,7 +25,12 @@ class _InicioSesionState extends State<InicioSesion> {
   void _entrar() {
     // Si los dos campos estan rellenos, ya puedo continuar
     if (_formKey.currentState!.validate()) {
-      debugPrint('Usuario: ${_usuarioControlador.text}');
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const FormularioOferta(),
+        ),
+      );
     }
   }
 
