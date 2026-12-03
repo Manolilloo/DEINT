@@ -68,6 +68,9 @@ class _FormularioOfertaState extends State<FormularioOferta> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Sharing opportunities'),
+        backgroundColor: Colors.teal,
+        foregroundColor: Colors.white,
+        centerTitle: true,
       ),
       body: SingleChildScrollView(
         child: Padding(
