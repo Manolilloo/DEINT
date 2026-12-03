@@ -1,6 +1,6 @@
-import 'package:carmelo/examen_lonja/la_lonja.dart';
-import 'package:carmelo/formularios_actividad/login_screen.dart';
 import 'package:flutter/material.dart';
+
+import 'pantallas/inicio_sesion.dart';
 
 void main() {
   runApp(const Main());
@@ -12,9 +12,20 @@ class Main extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: "Job Opportunities",
+      title: 'Sharing opportunities',
       debugShowCheckedModeBanner: false,
-      home: (LoginScreen()),
+      theme: ThemeData(
+        // Mantengo el estilo clasico de Material que estamos usando en clase
+        useMaterial3: false,
+        primarySwatch: Colors.teal,
+        scaffoldBackgroundColor: const Color(0xFFF8F8F8),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Colors.teal,
+          foregroundColor: Colors.white,
+          centerTitle: true,
+        ),
+      ),
+      home: const InicioSesion(),
     );
   }
 }
