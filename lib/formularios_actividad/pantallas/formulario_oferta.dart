@@ -163,7 +163,7 @@ class _FormularioOfertaState extends State<FormularioOferta> {
                 RangeSlider(
                   min: 0,
                   max: 100,
-                  divisions: 100,
+                  divisions: 10,
                   activeColor: Colors.blue,
                   values: _salario,
                   labels: RangeLabels(
