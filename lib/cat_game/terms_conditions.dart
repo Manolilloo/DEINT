@@ -99,24 +99,38 @@ class _TermsConditionsState extends State<TermsConditions> {
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-            child: Row(
+            child: Column(
               children: [
-                const Icon(Icons.people, size: 35),
-                const SizedBox(width: 20),
-                Expanded(
-                  child: Slider(
-                    min: 1,
-                    max: _maximoRivales.toDouble(),
-                    divisions: _maximoRivales - 1,
-                    value: _numeroRivales,
-                    activeColor: const Color(0xFF0E5362),
-                    inactiveColor: const Color(0xFFB0204D),
-                    onChanged: (valor) {
-                      setState(() {
-                        _numeroRivales = valor.roundToDouble();
-                      });
-                    },
+                // Numero de rivales que has elegido.
+                Text(
+                  '${_numeroRivales.round()}',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
                   ),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    const Icon(Icons.people, size: 35),
+                    const SizedBox(width: 20),
+                    Expanded(
+                      child: Slider(
+                        min: 1,
+                        max: _maximoRivales.toDouble(),
+                        divisions: _maximoRivales - 1,
+                        value: _numeroRivales,
+                        activeColor: const Color(0xFF0E5362),
+                        inactiveColor: const Color(0xFFB0204D),
+                        onChanged: (valor) {
+                          setState(() {
+                            _numeroRivales = valor.roundToDouble();
+                          });
+                        },
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),

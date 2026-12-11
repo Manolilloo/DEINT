@@ -98,7 +98,7 @@ class _GlassTileGameState extends State<GlassTileGame> {
 
     return Expanded(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 1),
         child: TextButton(
           onPressed: (!roto && filaActiva && !_perdio)
               ? () => _saltar(fila, columna)
@@ -135,7 +135,7 @@ class _GlassTileGameState extends State<GlassTileGame> {
               child: Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 50,
-                  vertical: 8,
+                  vertical: 2,
                 ),
                 child: Column(
                   children: List.generate(8, (fila) {

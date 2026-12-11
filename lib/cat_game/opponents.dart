@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'data/avatar.dart';
 import 'data/data_avatar.dart';
@@ -30,11 +31,18 @@ class Opponents extends StatefulWidget {
 
 class _OpponentsState extends State<Opponents> {
   final List<int> _seleccionados = [];
+  final ScrollController _scrollController = ScrollController();
 
   List<Avatar> get _rivalesDisponibles {
     return DataAvatar.avatars
         .where((avatar) => avatar.id != widget.avatar.id)
         .toList();
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
   }
 
   void _seleccionar(Avatar avatar) {
@@ -186,15 +194,28 @@ class _OpponentsState extends State<Opponents> {
             child: Center(
               child: SizedBox(
                 height: 300,
-                child: ListView.builder(
-                  scrollDirection: Axis.horizontal,
-                  itemCount: rivales.length,
-                  itemBuilder: (context, index) {
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 5),
-                      child: _tarjeta(rivales[index]),
-                    );
-                  },
+                child: Scrollbar(
+                  controller: _scrollController,
+                  thumbVisibility: true,
+                  child: ScrollConfiguration(
+                    behavior: const MaterialScrollBehavior().copyWith(
+                      dragDevices: {
+                        PointerDeviceKind.touch,
+                        PointerDeviceKind.mouse,
+                      },
+                    ),
+                    child: ListView.builder(
+                      controller: _scrollController,
+                      scrollDirection: Axis.horizontal,
+                      itemCount: rivales.length,
+                      itemBuilder: (context, index) {
+                        return Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 5),
+                          child: _tarjeta(rivales[index]),
+                        );
+                      },
+                    ),
+                  ),
                 ),
               ),
             ),
