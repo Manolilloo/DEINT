@@ -28,6 +28,7 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 dependencies:
+  flutter_lorem: ^2.0.0
   flutter:
     sdk: flutter
 
@@ -56,6 +57,8 @@ flutter:
   assets:
     - assets/images/
     - assets/images/plantetas/
+    - assets/cat_game/avatars/
+    - assets/cat_game/images/
 
   # To add assets to your application, add an assets section, like this:
   # assets:
