@@ -132,23 +132,21 @@ class _GlassTileGameState extends State<GlassTileGame> {
         child: Column(
           children: [
             Expanded(
-              child: Padding(
+              child: ListView.builder(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 50,
                   vertical: 2,
                 ),
-                child: Column(
-                  children: List.generate(8, (fila) {
-                    return Expanded(
-                      child: Row(
-                        children: [
-                          _cristal(fila, 0),
-                          _cristal(fila, 1),
-                        ],
-                      ),
-                    );
-                  }),
-                ),
+                itemCount: 8,
+                itemExtent: 90,
+                itemBuilder: (context, fila) {
+                  return Row(
+                    children: [
+                      _cristal(fila, 0),
+                      _cristal(fila, 1),
+                    ],
+                  );
+                },
               ),
             ),
             Padding(
